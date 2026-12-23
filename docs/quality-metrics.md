@@ -17,6 +17,24 @@ Run an available model script, for example:
 python accuracy_est/CLIP/v1.5_CLIP.py
 ```
 
+### Additional CLIP benchmarks
+
+| Model | Resolution | Script |
+| --- | --- | --- |
+| Stable Diffusion 3.5 Large | 1024x1024 | `accuracy_est/CLIP/v3.5-Large_CLIP.py` |
+| Stable Diffusion 3.5 Large Turbo | 1024x1024 | `accuracy_est/CLIP/v3.5-Turbo_CLIP.py` |
+| FLUX.1-dev | 1024x1024 | `accuracy_est/CLIP/FLUX.1_CLIP.py` |
+
+These scripts use the same `openai/clip-vit-base-patch32` cosine-similarity
+scoring as the existing CLIP benchmarks, with batch size 1, bfloat16 model
+precision, seed 42, and up to 1,000 sorted unique COCO 2014 validation
+captions. They sweep 4, 6, 8, 10, 12, 14, 16, 18, 20, 30, 40, and 50
+denoising steps, matching the standalone latency and LPIPS benchmarks.
+SD 3.5 Large Turbo uses guidance scale 0.0 and FLUX.1-dev uses guidance
+scale 3.5. The FLUX script loads the locally configured model checkpoint.
+The combined historical SD 3.5 Large experiment logged scaled CLIP logits;
+use these cosine-similarity scripts when comparing models on the same metric.
+
 ## FID
 
 Fréchet Inception Distance compares feature distributions for real and
