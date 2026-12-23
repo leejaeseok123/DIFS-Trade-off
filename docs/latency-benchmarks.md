@@ -25,6 +25,9 @@ python latency_est/SD_v1.5.py
 python latency_est/SD_v2.1.py
 python latency_est/SDXL.py
 python latency_est/SD_v3.5.py
+python latency_est/SD_v3.5-Large.py
+python latency_est/SD_v3.5-Turbo.py
+python latency_est/FLUX.1.py
 ```
 
 Each script loads and warms up the pipeline before timing. CUDA synchronization
@@ -58,6 +61,14 @@ seen by one request.
 | Stable Diffusion 2.1 | `latency_est/SD_v2.1.py` | 768x768 | float16 | `SD_v2.1_scaling.csv` |
 | SDXL 1.0 | `latency_est/SDXL.py` | 1024x1024 | float32 | `SDXL_scaling.csv` |
 | Stable Diffusion 3.5 Medium | `latency_est/SD_v3.5.py` | 1024x1024 | bfloat16 | `SD3.5_scaling.csv` |
+| Stable Diffusion 3.5 Large | `latency_est/SD_v3.5-Large.py` | 1024x1024 | bfloat16 | `SD3.5-large_latency_scaling.csv` |
+| Stable Diffusion 3.5 Large Turbo | `latency_est/SD_v3.5-Turbo.py` | 1024x1024 | bfloat16 | `SD3.5-turbo_latency_scaling.csv` |
+| FLUX.1-dev | `latency_est/FLUX.1.py` | 1024x1024 | bfloat16 | `FLUX.1_latency_scaling.csv` |
+
+The three additional models use guidance scales 7.0 (SD 3.5 Large), 0.0
+(SD 3.5 Large Turbo), and 3.5 (FLUX.1-dev). Their single-batch timing and CSV
+schema match the existing `latency_est/` scripts. FLUX.1-dev loads the local
+checkpoint specified in its script.
 
 Precision and resolution affect latency, memory usage, and throughput.
 Modified configurations should be reported with benchmark results.

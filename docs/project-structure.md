@@ -20,6 +20,9 @@
 - `SD_v2.1.py` — Stable Diffusion 2.1 at 768×768.
 - `SDXL.py` — SDXL 1.0 at 1024×1024.
 - `SD_v3.5.py` — Stable Diffusion 3.5 Medium at 1024×1024.
+- `SD_v3.5-Large.py` — Stable Diffusion 3.5 Large at 1024×1024.
+- `SD_v3.5-Turbo.py` — Stable Diffusion 3.5 Large Turbo at 1024×1024.
+- `FLUX.1.py` — FLUX.1-dev at 1024×1024.
 
 Each script sweeps batch size and denoising steps, then writes a CSV with
 latency, throughput, and peak allocated GPU memory.
