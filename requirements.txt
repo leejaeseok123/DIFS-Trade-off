@@ -12,3 +12,4 @@ Pillow
 torch-fidelity
 lpips
 nvidia-ml-py
+image-reward

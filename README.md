@@ -3,14 +3,14 @@
 DIFS is an experiment repository for measuring how diffusion-model inference
 settings affect latency, throughput, GPU memory use, and image quality. The
 current scripts benchmark Stable Diffusion 1.5, Stable Diffusion 2.1, SDXL,
-and Stable Diffusion 3.5 on a CUDA GPU.
+Stable Diffusion 3.5, and FLUX.1-dev on a CUDA GPU.
 
 ## What is measured
 
 | Area | Measurements |
 | --- | --- |
 | Performance | batch latency, throughput, peak GPU memory |
-| Image quality | CLIP score, FID, LPIPS |
+| Image quality | CLIP score, FID, LPIPS, PickScore, ImageReward |
 | Serving | request latency, SLO attainment, model-switch overhead, GPU utilization |
 
 Most experiments sweep the denoising-step count so that their CSV outputs can
@@ -20,7 +20,7 @@ be compared as quality–latency trade-off curves.
 
 ```text
 .
-├── accuracy_est/              # CLIP, FID, and LPIPS experiments
+├── accuracy_est/              # Image-quality experiments
 ├── latency_est/               # Per-model latency and throughput sweeps
 ├── PaniniServe_scheduler.py   # Windowed scheduler and real-GPU replay
 └── docs/                      # Setup and experiment documentation
