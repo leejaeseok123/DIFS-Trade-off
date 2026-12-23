@@ -8,7 +8,7 @@
 | `requirements.txt` | Shared Python dependencies |
 | `PaniniServe_scheduler.py` | Scheduler simulation followed by real-GPU execution |
 | `latency_est/` | Latency, throughput, and peak-memory sweeps |
-| `accuracy_est/` | CLIP, FID, and LPIPS quality sweeps |
+| `accuracy_est/` | CLIP, FID, LPIPS, PickScore, and ImageReward quality sweeps |
 | `scripts/` | Lightweight utilities that do not run model inference |
 | `docs/` | Reproduction and interpretation guides |
 
@@ -31,6 +31,8 @@ latency, throughput, and peak allocated GPU memory.
 - `CLIP/` measures text–image alignment.
 - `FID/` compares distributions of generated and real images.
 - `LPIPS/` compares generated images with high-step reference generations.
+- `PickScore/` measures learned human preference for prompt–image pairs.
+- `ImageReward/` measures human preference via the ImageReward model.
 
 File names identify the diffusion model used by an experiment. Not every
 metric currently has a script for every model listed in the project roadmap;
